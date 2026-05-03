@@ -1,0 +1,1334 @@
+:root {
+  color-scheme: light;
+  --ink: #1f2428;
+  --muted: #626a72;
+  --line: rgba(255, 255, 255, 0.42);
+  --accent: #0f9f7a;
+  --accent-dark: #08735a;
+  --warn: #d33a22;
+  --panel: rgba(255, 252, 240, 0.9);
+  --shadow: 0 22px 70px rgba(12, 18, 24, 0.24);
+  --sky-a: #86d98c;
+  --sky-b: #d6f6ff;
+  --ground-a: #4fbe65;
+  --ground-b: #247a40;
+  --enemy-head: #6abf47;
+  --enemy-a: #8edb5a;
+  --enemy-b: #2f7a3f;
+  --danger: 0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", "Hiragino Sans", "Yu Gothic UI", Meiryo, sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 15% 16%, rgba(255, 255, 255, 0.68), transparent 18%),
+    linear-gradient(to bottom, var(--sky-b) 0 46%, var(--sky-a) 47% 64%, var(--ground-a) 65%, var(--ground-b) 100%);
+  transition: background 500ms ease, filter 160ms ease;
+  overflow-x: hidden;
+}
+
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+
+body::before {
+  background:
+    linear-gradient(90deg, transparent 0 12%, rgba(255, 255, 255, 0.18) 12% 13%, transparent 13% 28%, rgba(255, 255, 255, 0.18) 28% 29%, transparent 29%),
+    radial-gradient(circle at 28% 62%, rgba(34, 83, 40, 0.24), transparent 9%),
+    radial-gradient(circle at 78% 58%, rgba(34, 83, 40, 0.22), transparent 11%);
+  opacity: 0.72;
+}
+
+body::after {
+  background: rgba(211, 58, 34, calc(var(--danger) * 0.18));
+  mix-blend-mode: multiply;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.app {
+  width: min(1040px, calc(100% - 32px));
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 24px 0;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 14px;
+}
+
+.topbar {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.topbar > div,
+.rules > div {
+  background: rgba(255, 252, 240, 0.78);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 13px 15px;
+  box-shadow: 0 8px 30px rgba(16, 24, 32, 0.12);
+  backdrop-filter: blur(8px);
+}
+
+.label {
+  margin: 0 0 4px;
+  color: var(--muted);
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.metric {
+  margin: 0;
+  font-size: clamp(1.25rem, 2.7vw, 2rem);
+  font-weight: 850;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.small {
+  color: var(--muted);
+  font-size: 0.55em;
+  margin-left: 2px;
+}
+
+.game {
+  position: relative;
+  align-self: center;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+  padding: clamp(18px, 5vw, 44px);
+  overflow: hidden;
+}
+
+.game::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 2px solid rgba(255, 255, 255, 0.36);
+  border-radius: 8px;
+  pointer-events: none;
+}
+
+.game::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 16px, rgba(211, 58, 34, calc(var(--danger) * 0.11)) 16px 18px),
+    radial-gradient(circle at 50% 42%, rgba(255, 255, 255, calc(var(--danger) * 0.45)), transparent 17%);
+  opacity: var(--danger);
+  pointer-events: none;
+}
+
+.progress {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 10px;
+  background: rgba(23, 24, 28, 0.18);
+}
+
+.time-bar {
+  width: 100%;
+  height: 100%;
+  background: var(--accent);
+  transform-origin: left center;
+  box-shadow: 0 0 calc(8px + var(--danger) * 24px) currentColor;
+}
+
+.title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 12px;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(1.35rem, 3.5vw, 2.2rem);
+  letter-spacing: 0;
+}
+
+.stage-name {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-weight: 850;
+  text-align: right;
+}
+
+.battlefield {
+  position: relative;
+  height: clamp(170px, 27vw, 260px);
+  margin: 0 0 6px;
+  border-radius: 8px;
+  background:
+    radial-gradient(circle at 14% 18%, rgba(255, 255, 255, 0.66), transparent 9%),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.14), rgba(20, 28, 36, 0.12));
+  overflow: hidden;
+}
+
+.battlefield::before {
+  content: "";
+  position: absolute;
+  left: -4%;
+  right: -4%;
+  bottom: -26px;
+  height: 68px;
+  border-radius: 50%;
+  background: rgba(31, 54, 36, 0.2);
+}
+
+.scene-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.scene-back {
+  opacity: 0.95;
+}
+
+.scene-mid {
+  opacity: 0.9;
+}
+
+.scene-front {
+  opacity: 1;
+}
+
+.character {
+  position: absolute;
+  bottom: 30px;
+  width: 104px;
+  height: 124px;
+}
+
+.hero {
+  left: clamp(18px, 9vw, 110px);
+  animation: hero-ready 900ms ease-in-out infinite alternate;
+}
+
+.enemy {
+  right: clamp(22px, 10vw, 120px);
+  animation: enemy-hover 1050ms ease-in-out infinite alternate;
+  transform-origin: bottom center;
+}
+
+.hit-action .hero {
+  animation: hero-strike 720ms ease-out;
+}
+
+.hit-action .enemy {
+  animation: enemy-hit 720ms ease-out;
+}
+
+.hit-action .hero-sword {
+  animation: sword-swing 720ms ease-out;
+}
+
+.wrong-action .hero {
+  animation: hero-stagger 320ms ease-out;
+}
+
+body.enemy-windup .enemy {
+  animation: enemy-windup 460ms ease-in-out infinite alternate;
+  filter: drop-shadow(0 0 26px rgba(255, 62, 30, 0.85));
+}
+
+.hero-head,
+.enemy-head {
+  position: absolute;
+  left: 25px;
+  top: 5px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+}
+
+.hero-head {
+  background:
+    radial-gradient(circle at 35% 38%, #2f241c 0 3px, transparent 4px),
+    radial-gradient(circle at 64% 38%, #2f241c 0 3px, transparent 4px),
+    linear-gradient(to bottom, #5f3825 0 24%, #f2c49b 25%);
+  box-shadow: inset 0 -8px rgba(140, 86, 47, 0.18), 0 2px 0 rgba(60, 35, 20, 0.24);
+}
+
+.hero-body {
+  position: absolute;
+  left: 18px;
+  top: 42px;
+  width: 52px;
+  height: 52px;
+  border-radius: 8px 8px 16px 16px;
+  background:
+    linear-gradient(90deg, transparent 0 40%, #f0c441 40% 55%, transparent 55%),
+    linear-gradient(135deg, #47a7f1, #225099);
+  box-shadow: inset 0 -12px rgba(4, 22, 54, 0.22), 0 0 0 3px rgba(14, 37, 77, 0.18);
+}
+
+.hero-arm {
+  position: absolute;
+  top: 51px;
+  width: 16px;
+  height: 44px;
+  border-radius: 10px;
+  background: linear-gradient(to bottom, #f2c49b 0 42%, #2f85d0 43%);
+  box-shadow: inset 0 -7px rgba(0, 0, 0, 0.18);
+}
+
+.hero-arm-left {
+  left: 9px;
+  transform: rotate(18deg);
+}
+
+.hero-arm-right {
+  left: 62px;
+  transform: rotate(-22deg);
+}
+
+.hero-shield {
+  position: absolute;
+  left: 2px;
+  top: 56px;
+  width: 32px;
+  height: 42px;
+  border-radius: 50% 50% 45% 45%;
+  background:
+    linear-gradient(90deg, transparent 0 42%, rgba(255, 255, 255, 0.75) 42% 52%, transparent 52%),
+    linear-gradient(135deg, #f4d86c, #b64a38 55%, #7b2530);
+  box-shadow: inset 0 -8px rgba(0, 0, 0, 0.22), 0 2px 0 rgba(0, 0, 0, 0.2);
+  z-index: 3;
+}
+
+.hero-belt {
+  position: absolute;
+  left: 18px;
+  top: 74px;
+  width: 52px;
+  height: 9px;
+  background: #53351f;
+  border-radius: 8px;
+  z-index: 4;
+}
+
+.hero-belt::after {
+  content: "";
+  position: absolute;
+  left: 20px;
+  top: -1px;
+  width: 12px;
+  height: 11px;
+  border-radius: 3px;
+  background: #f0c441;
+}
+
+.hero-leg {
+  position: absolute;
+  top: 88px;
+  width: 18px;
+  height: 32px;
+  border-radius: 8px;
+  background: linear-gradient(to bottom, #244d8f 0 58%, #6b4d2f 59%);
+}
+
+.hero-leg-left {
+  left: 24px;
+  transform: rotate(5deg);
+}
+
+.hero-leg-right {
+  left: 49px;
+  transform: rotate(-5deg);
+}
+
+.hero-cape {
+  position: absolute;
+  left: 9px;
+  top: 38px;
+  width: 38px;
+  height: 62px;
+  border-radius: 50% 6px 18px 50%;
+  background: #c82f45;
+  transform: skewY(-10deg);
+}
+
+.hero-sword {
+  position: absolute;
+  left: 67px;
+  top: 20px;
+  width: 8px;
+  height: 76px;
+  border-radius: 6px;
+  background: linear-gradient(to bottom, #ffffff, #a7bacb 68%, #6b4d2f 69%);
+  transform: rotate(32deg);
+  box-shadow: 0 0 calc(var(--danger) * 18px) rgba(255, 255, 255, 0.9);
+}
+
+.hero-sword::before {
+  content: "";
+  position: absolute;
+  left: -9px;
+  top: 50px;
+  width: 26px;
+  height: 7px;
+  border-radius: 8px;
+  background: #c99942;
+}
+
+.enemy-head {
+  background:
+    radial-gradient(circle at 35% 38%, #fff176 0 4px, transparent 5px),
+    radial-gradient(circle at 65% 38%, #fff176 0 4px, transparent 5px),
+    radial-gradient(circle at 34% 22%, rgba(255, 255, 255, 0.55), transparent 12%),
+    linear-gradient(135deg, color-mix(in srgb, var(--enemy-head), white 28%), var(--enemy-head));
+  box-shadow: inset 0 -10px rgba(16, 7, 32, 0.28), 0 3px 0 rgba(10, 7, 20, 0.2);
+}
+
+.enemy-body {
+  position: absolute;
+  left: 12px;
+  top: 42px;
+  width: 64px;
+  height: 58px;
+  border-radius: 22px 22px 12px 12px;
+  background:
+    radial-gradient(circle at 32% 22%, rgba(255, 255, 255, 0.62), transparent 13%),
+    radial-gradient(circle at 66% 72%, rgba(0, 0, 0, 0.18), transparent 18%),
+    linear-gradient(135deg, var(--enemy-a), var(--enemy-b));
+  box-shadow: inset 0 -12px rgba(0, 0, 0, 0.22), 0 6px 0 rgba(0, 0, 0, 0.12);
+}
+
+.enemy-horns::before,
+.enemy-horns::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 20px;
+  height: 28px;
+  background: #f4e4b6;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+.enemy-horns::before {
+  left: 17px;
+  transform: rotate(-24deg);
+}
+
+.enemy-horns::after {
+  right: 17px;
+  transform: rotate(24deg);
+}
+
+.enemy-crown,
+.enemy-wings,
+.enemy-tail,
+.enemy-weapon,
+.enemy-mark {
+  display: none;
+  position: absolute;
+}
+
+.enemy-crown {
+  left: 22px;
+  top: -8px;
+  width: 44px;
+  height: 24px;
+  background: #f0c441;
+  clip-path: polygon(0 100%, 0 45%, 18% 62%, 30% 8%, 50% 58%, 70% 8%, 82% 62%, 100% 45%, 100% 100%);
+  filter: drop-shadow(0 2px rgba(40, 24, 5, 0.24));
+}
+
+.enemy-wings {
+  inset: 28px -18px auto;
+  height: 46px;
+}
+
+.enemy-wings::before,
+.enemy-wings::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 38px;
+  height: 46px;
+  border-radius: 50% 50% 10px 50%;
+  background: rgba(62, 31, 88, 0.82);
+}
+
+.enemy-wings::before {
+  left: -6px;
+  transform: rotate(-26deg);
+}
+
+.enemy-wings::after {
+  right: -6px;
+  transform: scaleX(-1) rotate(-26deg);
+}
+
+.enemy-tail {
+  right: 3px;
+  top: 62px;
+  width: 48px;
+  height: 18px;
+  border-radius: 0 18px 18px 0;
+  background: var(--enemy-b);
+  transform: rotate(18deg);
+  transform-origin: left center;
+}
+
+.enemy-weapon {
+  right: -10px;
+  top: 24px;
+  width: 8px;
+  height: 78px;
+  border-radius: 8px;
+  background: linear-gradient(to bottom, #d8dde8 0 22%, #6b4d2f 23%);
+  transform: rotate(-22deg);
+  box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.12);
+}
+
+.enemy-weapon::before {
+  content: "";
+  position: absolute;
+  left: -12px;
+  top: -2px;
+  width: 32px;
+  height: 22px;
+  background: #c7ced7;
+  clip-path: polygon(50% 0, 100% 100%, 50% 72%, 0 100%);
+}
+
+.enemy-mark {
+  left: 35px;
+  top: 62px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: rgba(255, 238, 88, 0.78);
+  box-shadow: 0 0 12px rgba(255, 238, 88, 0.62);
+}
+
+.enemy-eyes::before,
+.enemy-eyes::after {
+  content: "";
+  position: absolute;
+  top: 21px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ffef72;
+  box-shadow: 0 0 10px #ffef72;
+}
+
+body.enemy-slime .enemy {
+  width: 96px;
+}
+
+body.enemy-slime .enemy-head,
+body.enemy-slime .enemy-horns,
+body.enemy-slime .enemy-tail,
+body.enemy-slime .enemy-wings,
+body.enemy-slime .enemy-crown,
+body.enemy-slime .enemy-weapon {
+  display: none;
+}
+
+body.enemy-slime .enemy-body {
+  left: 8px;
+  top: 34px;
+  width: 78px;
+  height: 62px;
+  border-radius: 48% 48% 28% 28%;
+  background:
+    radial-gradient(circle at 34% 24%, rgba(255, 255, 255, 0.82), transparent 13%),
+    radial-gradient(circle at 52% 72%, rgba(255, 255, 255, 0.22), transparent 20%),
+    linear-gradient(135deg, var(--enemy-a), var(--enemy-b));
+}
+
+body.enemy-slime .enemy-eyes::before,
+body.enemy-slime .enemy-eyes::after {
+  top: 58px;
+}
+
+body.enemy-goblin .enemy-head {
+  border-radius: 42% 42% 50% 50%;
+}
+
+body.enemy-goblin .enemy-head::before,
+body.enemy-goblin .enemy-head::after {
+  content: "";
+  position: absolute;
+  top: 18px;
+  width: 26px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--enemy-head);
+}
+
+body.enemy-goblin .enemy-head::before {
+  left: -15px;
+  transform: rotate(-22deg);
+}
+
+body.enemy-goblin .enemy-head::after {
+  right: -15px;
+  transform: rotate(22deg);
+}
+
+body.enemy-goblin .enemy-horns::before,
+body.enemy-goblin .enemy-horns::after {
+  display: none;
+}
+
+body.enemy-goblin .enemy-tail,
+body.enemy-goblin .enemy-wings,
+body.enemy-goblin .enemy-crown {
+  display: none;
+}
+
+body.enemy-goblin .enemy-weapon {
+  display: block;
+  height: 58px;
+  top: 43px;
+  transform: rotate(-36deg);
+}
+
+body.enemy-crab .enemy-head,
+body.enemy-crab .enemy-horns,
+body.enemy-crab .enemy-tail,
+body.enemy-crab .enemy-wings,
+body.enemy-crab .enemy-crown,
+body.enemy-crab .enemy-weapon {
+  display: none;
+}
+
+body.enemy-crab .enemy-body {
+  left: 6px;
+  top: 48px;
+  width: 80px;
+  height: 44px;
+  border-radius: 42px 42px 18px 18px;
+}
+
+body.enemy-crab .enemy-body::before,
+body.enemy-crab .enemy-body::after {
+  content: "";
+  position: absolute;
+  top: -2px;
+  width: 28px;
+  height: 28px;
+  border: 8px solid var(--enemy-a);
+  border-bottom-color: transparent;
+  border-radius: 50%;
+}
+
+body.enemy-crab .enemy-body::before {
+  left: -26px;
+  transform: rotate(-36deg);
+}
+
+body.enemy-crab .enemy-body::after {
+  right: -26px;
+  transform: rotate(36deg);
+}
+
+body.enemy-crab .enemy-eyes::before,
+body.enemy-crab .enemy-eyes::after {
+  top: 54px;
+}
+
+body.enemy-serpent .enemy-head {
+  left: 45px;
+  top: 0;
+  border-radius: 50% 50% 42% 42%;
+}
+
+body.enemy-serpent .enemy-body {
+  left: 3px;
+  top: 45px;
+  width: 82px;
+  height: 34px;
+  border-radius: 32px;
+  transform: rotate(-18deg);
+}
+
+body.enemy-serpent .enemy-tail {
+  display: block;
+  right: 32px;
+  top: 72px;
+  width: 56px;
+  height: 16px;
+  transform: rotate(34deg);
+}
+
+body.enemy-serpent .enemy-horns,
+body.enemy-serpent .enemy-wings,
+body.enemy-serpent .enemy-crown,
+body.enemy-serpent .enemy-weapon {
+  display: none;
+}
+
+body.enemy-golem .enemy-head {
+  left: 24px;
+  top: 8px;
+  border-radius: 8px;
+}
+
+body.enemy-golem .enemy-body {
+  left: 9px;
+  top: 45px;
+  width: 70px;
+  height: 54px;
+  border-radius: 10px;
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.2) 0 2px, transparent 2px 28px, rgba(0, 0, 0, 0.18) 28px 31px, transparent 31px),
+    linear-gradient(135deg, var(--enemy-a), var(--enemy-b));
+}
+
+body.enemy-golem .enemy-horns,
+body.enemy-golem .enemy-tail,
+body.enemy-golem .enemy-wings,
+body.enemy-golem .enemy-crown,
+body.enemy-golem .enemy-weapon {
+  display: none;
+}
+
+body.enemy-mage .enemy-crown {
+  display: block;
+  left: 20px;
+  top: -4px;
+  background: #7257d9;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+body.enemy-mage .enemy-horns,
+body.enemy-mage .enemy-tail,
+body.enemy-mage .enemy-wings,
+body.enemy-mage .enemy-weapon {
+  display: none;
+}
+
+body.enemy-mage .enemy-body {
+  border-radius: 34px 34px 10px 10px;
+}
+
+body.enemy-beast .enemy-tail {
+  display: block;
+}
+
+body.enemy-beast .enemy-horns::before,
+body.enemy-beast .enemy-horns::after {
+  background: #24180f;
+}
+
+body.enemy-beast .enemy-wings,
+body.enemy-beast .enemy-crown,
+body.enemy-beast .enemy-weapon {
+  display: none;
+}
+
+body.enemy-dragon .enemy-wings,
+body.enemy-dragon .enemy-tail {
+  display: block;
+}
+
+body.enemy-dragon .enemy-head {
+  left: 36px;
+}
+
+body.enemy-dragon .enemy-body {
+  left: 6px;
+  width: 74px;
+  border-radius: 30px 18px 14px 14px;
+}
+
+body.enemy-dragon .enemy-weapon,
+body.enemy-dragon .enemy-crown {
+  display: none;
+}
+
+body.enemy-knight .enemy-head {
+  border-radius: 10px 10px 16px 16px;
+  background: linear-gradient(135deg, #c7ced7, #4f5865);
+}
+
+body.enemy-knight .enemy-body {
+  border-radius: 12px;
+  background: linear-gradient(135deg, #87909b, #252c36);
+}
+
+body.enemy-knight .enemy-horns,
+body.enemy-knight .enemy-tail,
+body.enemy-knight .enemy-wings,
+body.enemy-knight .enemy-crown {
+  display: none;
+}
+
+body.enemy-knight .enemy-weapon {
+  display: block;
+}
+
+body.enemy-demon .enemy-crown,
+body.enemy-demon .enemy-wings,
+body.enemy-demon .enemy-tail,
+body.enemy-demon .enemy-mark {
+  display: block;
+}
+
+body.enemy-demon .enemy-weapon {
+  display: block;
+  right: -18px;
+  height: 96px;
+}
+
+body.enemy-demon .enemy {
+  transform: scale(1.16);
+}
+
+.enemy-eyes::before {
+  left: 34px;
+}
+
+.enemy-eyes::after {
+  right: 34px;
+}
+
+.enemy-name {
+  min-height: 1.4em;
+  margin: 0 0 4px;
+  color: var(--muted);
+  font-weight: 850;
+  text-align: center;
+}
+
+.problem {
+  min-height: 1.1em;
+  margin: 0 0 24px;
+  font-size: clamp(3rem, 12vw, 6.4rem);
+  font-weight: 900;
+  line-height: 1.05;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 calc(var(--danger) * 18px) rgba(211, 58, 34, 0.6);
+}
+
+.answer-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+}
+
+input {
+  width: 100%;
+  min-height: 58px;
+  border: 2px solid rgba(35, 44, 52, 0.22);
+  border-radius: 8px;
+  padding: 0 18px;
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--ink);
+  background: #ffffff;
+}
+
+input:focus {
+  outline: 3px solid rgba(15, 159, 122, 0.22);
+  border-color: var(--accent);
+}
+
+button {
+  min-height: 58px;
+  border: 0;
+  border-radius: 8px;
+  padding: 0 22px;
+  font-weight: 850;
+  color: #ffffff;
+  background: var(--accent);
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--accent-dark);
+}
+
+button:disabled {
+  background: #949da5;
+  cursor: default;
+}
+
+.message {
+  min-height: 1.5em;
+  margin: 14px 0 0;
+  color: var(--muted);
+  font-weight: 850;
+  text-align: center;
+}
+
+.message.error {
+  color: var(--warn);
+}
+
+.message.clear {
+  color: var(--accent-dark);
+}
+
+.controls {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.controls button {
+  min-height: 42px;
+  padding: 0 16px;
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.64);
+}
+
+.controls button:hover {
+  background: rgba(255, 255, 255, 0.84);
+}
+
+.rules {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.rules > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 64px;
+  color: var(--muted);
+  font-weight: 800;
+}
+
+.rule-value {
+  color: var(--ink);
+  font-size: 1.15rem;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+
+body.tense .game {
+  animation: panel-pulse 520ms ease-in-out infinite alternate;
+}
+
+body.danger .game {
+  animation: panel-pulse 360ms ease-in-out infinite alternate, shake 140ms linear infinite;
+}
+
+body.critical .problem,
+body.critical .metric {
+  color: #b82718;
+}
+
+body.critical .enemy {
+  animation-duration: 340ms;
+  filter: drop-shadow(0 0 22px rgba(211, 58, 34, 0.82));
+}
+
+body.theme-grass {
+  --sky-a: #8fdf7e;
+  --sky-b: #d8f7ff;
+  --ground-a: #5fc66a;
+  --ground-b: #277344;
+  --accent: #159a62;
+  --accent-dark: #0b6f45;
+  --enemy-head: #78c84f;
+  --enemy-a: #a4e65d;
+  --enemy-b: #3f8845;
+}
+
+body.theme-sea {
+  --sky-a: #55b6d6;
+  --sky-b: #d7fbff;
+  --ground-a: #4bb9d5;
+  --ground-b: #155d85;
+  --accent: #138fc4;
+  --accent-dark: #0b5f88;
+  --enemy-head: #49a7bd;
+  --enemy-a: #75d1e0;
+  --enemy-b: #235d71;
+}
+
+body.theme-desert {
+  --sky-a: #d4b260;
+  --sky-b: #f8e6aa;
+  --ground-a: #c38b3e;
+  --ground-b: #6f4b31;
+  --enemy-head: #c08a37;
+  --enemy-a: #e0b04e;
+  --enemy-b: #805126;
+}
+
+body.theme-magma {
+  --sky-a: #e78358;
+  --sky-b: #4d1d29;
+  --ground-a: #b75d43;
+  --ground-b: #230d12;
+  --accent: #e4432f;
+  --accent-dark: #a81616;
+  --enemy-head: #c24128;
+  --enemy-a: #f07835;
+  --enemy-b: #7a1e20;
+}
+
+body.theme-castle {
+  --sky-a: #4a354b;
+  --sky-b: #626875;
+  --ground-a: #4d4a58;
+  --ground-b: #171923;
+  --accent: #d16b55;
+  --accent-dark: #9f3d31;
+  --enemy-head: #7c2548;
+  --enemy-a: #b33563;
+  --enemy-b: #321326;
+}
+
+body.level-2 {
+  --sky-a: #74c87c;
+  --sky-b: #c8f0d5;
+  --ground-a: #4caf6c;
+  --ground-b: #245e4f;
+  --enemy-head: #6a9a56;
+  --enemy-a: #8fbe64;
+  --enemy-b: #325d3c;
+}
+
+body.level-4 {
+  --sky-a: #327da8;
+  --sky-b: #9ee5f2;
+  --ground-a: #2f8bb4;
+  --ground-b: #103d66;
+  --enemy-head: #356fa7;
+  --enemy-a: #58b7dc;
+  --enemy-b: #164569;
+}
+
+body.level-6 {
+  --sky-a: #bb7a44;
+  --sky-b: #f4c778;
+  --ground-a: #a46a35;
+  --ground-b: #5a3725;
+  --enemy-head: #7650b8;
+  --enemy-a: #a16ce8;
+  --enemy-b: #38235f;
+}
+
+body.level-8 {
+  --sky-a: #8c2f28;
+  --sky-b: #351421;
+  --ground-a: #d45b2c;
+  --ground-b: #180709;
+  --enemy-head: #8a1f16;
+  --enemy-a: #f4552b;
+  --enemy-b: #3b0808;
+}
+
+body.level-9 {
+  --sky-a: #4a354b;
+  --sky-b: #626875;
+  --ground-a: #4d4a58;
+  --ground-b: #171923;
+}
+
+body.level-10 {
+  --sky-a: #26142f;
+  --sky-b: #6e1d37;
+  --ground-a: #4b1d2d;
+  --ground-b: #0c0710;
+  --enemy-head: #191018;
+  --enemy-a: #7b1028;
+  --enemy-b: #050308;
+}
+
+body.theme-sea::before {
+  background:
+    repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.18) 0 5px, transparent 5px 34px),
+    radial-gradient(circle at 20% 72%, rgba(255, 255, 255, 0.28), transparent 7%),
+    radial-gradient(circle at 80% 68%, rgba(255, 255, 255, 0.22), transparent 9%);
+}
+
+body.theme-grass .scene-back {
+  background:
+    radial-gradient(ellipse at 18% 76%, #2c7d3b 0 12%, transparent 13%),
+    radial-gradient(ellipse at 70% 72%, #2f8a45 0 16%, transparent 17%),
+    linear-gradient(150deg, transparent 0 56%, rgba(43, 117, 50, 0.34) 57% 61%, transparent 62%);
+}
+
+body.theme-grass .scene-mid {
+  background:
+    linear-gradient(115deg, transparent 0 12%, rgba(66, 48, 28, 0.55) 12% 15%, transparent 15%),
+    radial-gradient(circle at 16% 58%, #4f9b45 0 8%, transparent 9%),
+    radial-gradient(circle at 78% 60%, #61b052 0 10%, transparent 11%);
+}
+
+body.theme-grass .scene-front {
+  background:
+    repeating-linear-gradient(92deg, transparent 0 26px, rgba(255, 255, 255, 0.16) 26px 28px),
+    linear-gradient(to top, rgba(29, 110, 47, 0.58) 0 18%, transparent 19%);
+}
+
+body.theme-sea .scene-back {
+  background:
+    repeating-radial-gradient(ellipse at 50% 84%, rgba(255, 255, 255, 0.36) 0 6px, transparent 7px 28px),
+    linear-gradient(to bottom, transparent 0 46%, rgba(38, 151, 193, 0.5) 47% 100%);
+}
+
+body.theme-sea .scene-mid {
+  background:
+    radial-gradient(ellipse at 20% 72%, rgba(255, 255, 255, 0.32) 0 14%, transparent 15%),
+    radial-gradient(ellipse at 80% 64%, rgba(255, 255, 255, 0.26) 0 12%, transparent 13%);
+}
+
+body.theme-sea .scene-front {
+  background:
+    repeating-linear-gradient(0deg, transparent 0 18px, rgba(179, 240, 255, 0.28) 18px 21px),
+    linear-gradient(to top, rgba(17, 91, 135, 0.58) 0 22%, transparent 23%);
+}
+
+body.theme-desert .scene-back {
+  background:
+    conic-gradient(from 45deg at 22% 58%, transparent 0 25%, rgba(180, 116, 45, 0.62) 0 50%, transparent 0),
+    conic-gradient(from 45deg at 72% 64%, transparent 0 25%, rgba(157, 95, 38, 0.54) 0 50%, transparent 0);
+}
+
+body.theme-desert .scene-mid {
+  background:
+    radial-gradient(ellipse at 34% 82%, rgba(255, 230, 158, 0.56) 0 18%, transparent 19%),
+    radial-gradient(ellipse at 72% 80%, rgba(190, 120, 48, 0.38) 0 22%, transparent 23%);
+}
+
+body.theme-desert .scene-front {
+  background:
+    repeating-linear-gradient(170deg, transparent 0 30px, rgba(126, 75, 30, 0.2) 30px 34px),
+    linear-gradient(to top, rgba(127, 84, 36, 0.55) 0 20%, transparent 21%);
+}
+
+body.theme-magma .scene-back {
+  background:
+    radial-gradient(circle at 24% 78%, rgba(255, 87, 34, 0.86), transparent 13%),
+    radial-gradient(circle at 76% 74%, rgba(255, 183, 77, 0.72), transparent 11%),
+    linear-gradient(to bottom, transparent 0 54%, rgba(58, 10, 13, 0.74) 55%);
+}
+
+body.theme-magma .scene-mid {
+  background:
+    repeating-linear-gradient(105deg, transparent 0 32px, rgba(255, 83, 35, 0.46) 32px 38px),
+    radial-gradient(ellipse at 52% 88%, rgba(255, 199, 80, 0.5), transparent 22%);
+}
+
+body.theme-magma .scene-front {
+  background:
+    linear-gradient(12deg, transparent 0 44%, rgba(52, 17, 18, 0.78) 45% 56%, transparent 57%),
+    linear-gradient(to top, rgba(26, 7, 9, 0.8) 0 23%, transparent 24%);
+}
+
+body.theme-castle .scene-back {
+  background:
+    repeating-linear-gradient(90deg, rgba(35, 36, 48, 0.78) 0 44px, rgba(74, 75, 89, 0.78) 44px 50px),
+    linear-gradient(to bottom, transparent 0 40%, rgba(14, 14, 22, 0.52) 41%);
+}
+
+body.theme-castle .scene-mid {
+  background:
+    radial-gradient(ellipse at 50% 30%, rgba(255, 64, 46, 0.34) 0 16%, transparent 17%),
+    linear-gradient(90deg, transparent 0 18%, rgba(15, 15, 22, 0.66) 18% 23%, transparent 23% 77%, rgba(15, 15, 22, 0.66) 77% 82%, transparent 82%);
+}
+
+body.theme-castle .scene-front {
+  background:
+    repeating-linear-gradient(0deg, transparent 0 28px, rgba(255, 255, 255, 0.09) 28px 30px),
+    linear-gradient(to top, rgba(9, 9, 16, 0.76) 0 24%, transparent 25%);
+}
+
+body.theme-desert::before {
+  background:
+    radial-gradient(ellipse at 30% 70%, rgba(255, 255, 255, 0.25), transparent 16%),
+    repeating-linear-gradient(168deg, transparent 0 34px, rgba(116, 76, 34, 0.14) 34px 38px);
+}
+
+body.theme-magma::before {
+  background:
+    radial-gradient(circle at 28% 74%, rgba(255, 87, 34, 0.48), transparent 12%),
+    radial-gradient(circle at 72% 72%, rgba(255, 166, 0, 0.36), transparent 10%),
+    repeating-linear-gradient(96deg, transparent 0 38px, rgba(255, 87, 34, 0.24) 38px 43px);
+}
+
+body.theme-castle::before {
+  background:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.08) 0 3%, transparent 3% 13%, rgba(0, 0, 0, 0.11) 13% 16%, transparent 16% 28%),
+    repeating-linear-gradient(0deg, transparent 0 44px, rgba(255, 255, 255, 0.08) 44px 46px),
+    radial-gradient(circle at 50% 18%, rgba(255, 64, 46, 0.32), transparent 13%);
+}
+
+@keyframes hero-ready {
+  from {
+    transform: translateY(0) rotate(-1deg);
+  }
+  to {
+    transform: translateY(-5px) rotate(1deg);
+  }
+}
+
+@keyframes enemy-hover {
+  from {
+    transform: translateY(0) scale(1);
+  }
+  to {
+    transform: translateY(-8px) scale(1.04);
+  }
+}
+
+@keyframes hero-strike {
+  0% {
+    transform: translateY(0) rotate(-1deg);
+  }
+  32% {
+    transform: translateX(clamp(58px, 13vw, 145px)) translateY(-10px) rotate(7deg);
+  }
+  58% {
+    transform: translateX(clamp(90px, 20vw, 220px)) translateY(-4px) rotate(-4deg);
+  }
+  100% {
+    transform: translateY(0) rotate(-1deg);
+  }
+}
+
+@keyframes sword-swing {
+  0% {
+    transform: rotate(32deg);
+  }
+  36% {
+    transform: rotate(-64deg) translate(-8px, -8px);
+  }
+  58% {
+    transform: rotate(72deg) translate(8px, 4px);
+  }
+  100% {
+    transform: rotate(32deg);
+  }
+}
+
+@keyframes enemy-hit {
+  0% {
+    filter: none;
+    transform: translateY(0) scale(1);
+  }
+  36% {
+    filter: brightness(1.8) drop-shadow(0 0 24px rgba(255, 236, 115, 0.95));
+    transform: translateX(18px) rotate(8deg) scale(1.08);
+  }
+  100% {
+    filter: none;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes hero-stagger {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  30% {
+    transform: translateX(-10px) rotate(-5deg);
+  }
+  60% {
+    transform: translateX(6px) rotate(3deg);
+  }
+}
+
+@keyframes enemy-windup {
+  from {
+    transform: translateX(0) translateY(0) scale(1.04) rotate(-2deg);
+  }
+  to {
+    transform: translateX(clamp(-28px, -5vw, -52px)) translateY(-8px) scale(1.16) rotate(5deg);
+  }
+}
+
+@keyframes panel-pulse {
+  to {
+    box-shadow: 0 22px 70px rgba(211, 58, 34, 0.35), 0 0 28px rgba(255, 236, 115, 0.42);
+  }
+}
+
+@keyframes shake {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  25% {
+    transform: translate(2px, -1px);
+  }
+  50% {
+    transform: translate(-2px, 1px);
+  }
+  75% {
+    transform: translate(1px, 2px);
+  }
+}
+
+@media (max-width: 700px) {
+  .app {
+    width: min(100% - 20px, 1040px);
+    padding: 10px 0;
+    gap: 10px;
+  }
+
+  .topbar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .rules {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .topbar > div,
+  .rules > div {
+    padding: 10px 9px;
+  }
+
+  .title-row {
+    display: block;
+  }
+
+  .stage-name {
+    text-align: left;
+  }
+
+  .answer-row {
+    grid-template-columns: 1fr;
+  }
+
+  .character {
+    transform: scale(0.82);
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "暗算100 RPG",
+  "short_name": "暗算100",
+  "description": "100問クリアを目指すRPG風の暗算バトルゲーム",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f4ef",
+  "theme_color": "#1f7a4a",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

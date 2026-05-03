@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#1f7a4a">
+    <title>暗算100 RPG</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body class="level-1">
+    <main class="app" aria-labelledby="app-title">
+      <section class="topbar" aria-label="進行状況">
+        <div>
+          <p class="label">Question</p>
+          <p class="metric"><span id="questionNumber">1</span><span class="small">/100</span></p>
+        </div>
+        <div>
+          <p class="label">Level</p>
+          <p class="metric" id="level">1</p>
+        </div>
+        <div>
+          <p class="label">Time</p>
+          <p class="metric"><span id="timeLeft">19.0</span><span class="small">s</span></p>
+        </div>
+        <div>
+          <p class="label">Score</p>
+          <p class="metric" id="score">0</p>
+        </div>
+        <div>
+          <p class="label">Miss</p>
+          <p class="metric"><span id="missCount">0</span><span class="small">/3</span></p>
+        </div>
+      </section>
+
+      <section class="game" id="gamePanel">
+        <div class="progress" aria-hidden="true">
+          <div id="timeBar" class="time-bar"></div>
+        </div>
+
+        <div class="title-row">
+          <h1 id="app-title">暗算100 RPG</h1>
+          <p id="stageName" class="stage-name">はじまりの草原</p>
+        </div>
+
+        <div class="battlefield" aria-hidden="true">
+          <div class="scene-layer scene-back"></div>
+          <div class="scene-layer scene-mid"></div>
+          <div class="scene-layer scene-front"></div>
+          <div class="hero character">
+            <div class="hero-cape"></div>
+            <div class="hero-head"></div>
+            <div class="hero-shield"></div>
+            <div class="hero-arm hero-arm-left"></div>
+            <div class="hero-arm hero-arm-right"></div>
+            <div class="hero-body"></div>
+            <div class="hero-belt"></div>
+            <div class="hero-leg hero-leg-left"></div>
+            <div class="hero-leg hero-leg-right"></div>
+            <div class="hero-sword"></div>
+          </div>
+          <div class="enemy character" id="enemySprite">
+            <div class="enemy-wings"></div>
+            <div class="enemy-horns"></div>
+            <div class="enemy-crown"></div>
+            <div class="enemy-weapon"></div>
+            <div class="enemy-head"></div>
+            <div class="enemy-body"></div>
+            <div class="enemy-eyes"></div>
+            <div class="enemy-mark"></div>
+            <div class="enemy-tail"></div>
+          </div>
+        </div>
+
+        <p id="enemyName" class="enemy-name">スライム見習い</p>
+        <p id="problem" class="problem" aria-live="polite">0 + 0</p>
+
+        <form id="answerForm" class="answer-row" autocomplete="off">
+          <input
+            id="answerInput"
+            inputmode="numeric"
+            pattern="-?[0-9]*"
+            aria-label="答え"
+            placeholder="答え"
+            autofocus
+          >
+          <button type="submit">攻撃</button>
+        </form>
+
+        <p id="message" class="message" role="status" aria-live="polite"></p>
+
+        <div class="controls">
+          <button id="soundButton" type="button" aria-pressed="false">BGM ON</button>
+          <button id="restartButton" type="button">最初から</button>
+        </div>
+      </section>
+
+      <section class="rules" aria-label="ルール">
+        <div>
+          <span class="rule-value">TIME</span>
+          <span>残り時間が少ないほど演出が激化</span>
+        </div>
+        <div>
+          <span class="rule-value">SCORE</span>
+          <span>残り時間と正解数で加算</span>
+        </div>
+        <div>
+          <span class="rule-value">Lv10</span>
+          <span>魔王との決戦ステージ</span>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
